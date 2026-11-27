@@ -1,0 +1,31 @@
+meta {
+  name: Actualizar proveedor
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/proveedores/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "notas": "Nota actualizada desde Bruno.",
+  "activo": true
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

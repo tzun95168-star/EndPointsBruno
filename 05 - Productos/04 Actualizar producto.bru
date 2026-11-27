@@ -1,0 +1,32 @@
+meta {
+  name: Actualizar producto
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/productos/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Producto Bruno Actualizado",
+  "precio_venta": 70000,
+  "publicado": true
+  }
+  
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

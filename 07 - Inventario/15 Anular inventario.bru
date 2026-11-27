@@ -1,0 +1,22 @@
+meta {
+  name: Anular inventario
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:8000/api/inventarios/1/anular
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{empleadoToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

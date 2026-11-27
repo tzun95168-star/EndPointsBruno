@@ -1,0 +1,22 @@
+meta {
+  name: Resumen de ventas
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8000/api/ventas/resumen
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{empleadoToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

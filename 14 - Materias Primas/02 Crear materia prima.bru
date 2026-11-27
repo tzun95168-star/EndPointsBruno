@@ -1,0 +1,39 @@
+meta {
+  name: Crear materia prima
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:8000/api/materias-primas
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "codigo": "MP-234567654",
+  "nombre": "Materia prima Bruno",
+  "stock": 10,
+  "stock_min": 2,
+  "costo_unitario": 1000,
+  "activo": true
+    
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

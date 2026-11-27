@@ -1,0 +1,34 @@
+meta {
+  name: Actualizar catálogo
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:8000/api/catalogos/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Catálogo actualizado Bruno"
+    
+  }
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Actualice el ID en el entorno antes de ejecutar.
+}

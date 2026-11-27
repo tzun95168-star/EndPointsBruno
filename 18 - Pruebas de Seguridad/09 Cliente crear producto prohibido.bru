@@ -1,0 +1,30 @@
+meta {
+  name: Cliente no crea productos
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:8000/api/productos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+body:json {
+  {
+  "nombre": "Producto no autorizado",
+  "precio_venta": 1000
+  }
+}
+
+tests {
+  test("Debe responder 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

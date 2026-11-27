@@ -1,0 +1,37 @@
+meta {
+  name: Crear pedido
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8000/api/pedidos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+body:json {
+  {
+  "carrito_id": 1,
+  "direccion_envio": "Calle 80 # 20-10",
+  "ciudad_envio": "Bogota",
+  "departamento_envio": "Cundinamarca",
+  "telefono_contacto": "3005550101",
+  "metodo_pago": "tarjeta",
+  "referencia_pasarela": "BRUNO-TEST-001",
+  "notas_cliente": "Pedido creado desde Bruno"
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

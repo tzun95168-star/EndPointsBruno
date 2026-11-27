@@ -1,0 +1,40 @@
+meta {
+  name: Login administrador
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8000/api/login
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "correo": "admin@fashionstyle.com",
+  "password": "password123"
+  }
+  
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.access_token) {
+    bru.setEnvVar("adminToken", res.body.access_token);
+  }
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Guarda el token en la variable de entorno adminToken.
+}

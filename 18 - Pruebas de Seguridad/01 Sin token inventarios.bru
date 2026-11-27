@@ -1,0 +1,25 @@
+meta {
+  name: Sin token no consulta inventario
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8000/api/inventarios
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("Debe responder 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Prueba que una ruta administrativa no sea pública.
+}

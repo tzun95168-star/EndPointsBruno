@@ -1,0 +1,36 @@
+meta {
+  name: Crear unidad de medida
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:8000/api/unidades-medida
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Unidad Bruno ",
+  "abreviatura": "UB",
+  "activa": true
+    
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

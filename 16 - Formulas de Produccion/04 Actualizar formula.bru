@@ -1,0 +1,30 @@
+meta {
+  name: Actualizar formula
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/formulas-produccion/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "cantidad": 2
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

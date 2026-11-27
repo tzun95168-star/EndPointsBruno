@@ -1,0 +1,16 @@
+meta {
+  name: Agregar imagen de producto
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8000/api/productos/1/imagenes
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}

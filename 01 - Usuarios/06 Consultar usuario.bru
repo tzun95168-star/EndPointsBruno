@@ -1,0 +1,22 @@
+meta {
+  name: Consultar usuario
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8000/api/usuarios/1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

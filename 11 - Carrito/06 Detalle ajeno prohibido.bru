@@ -1,0 +1,29 @@
+meta {
+  name: Cliente A no modifica carrito de Cliente B
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:8000/api/detalle-carrito/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+body:json {
+  {
+  "cantidad": 2
+  }
+}
+
+tests {
+  test("Debe responder 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

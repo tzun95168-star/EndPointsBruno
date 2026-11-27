@@ -1,0 +1,22 @@
+meta {
+  name: Administrador consulta usuarios permitido
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:8000/api/usuarios
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

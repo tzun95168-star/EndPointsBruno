@@ -1,0 +1,32 @@
+meta {
+  name: Actualizar usuario
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8000/api/usuarios/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Usuario Bruno Actualizado",
+  "activo": true,
+  "rol": "empleado"
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

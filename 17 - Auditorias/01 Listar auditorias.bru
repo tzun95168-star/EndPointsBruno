@@ -1,0 +1,22 @@
+meta {
+  name: Listar auditorias
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8000/api/auditorias
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

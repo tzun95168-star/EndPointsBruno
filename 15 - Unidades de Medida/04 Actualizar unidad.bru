@@ -1,0 +1,30 @@
+meta {
+  name: Actualizar unidad
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/unidades-medida/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "abreviatura": "und",
+  "activa": true
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

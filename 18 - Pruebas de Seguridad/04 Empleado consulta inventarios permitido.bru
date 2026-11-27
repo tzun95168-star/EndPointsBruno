@@ -1,0 +1,22 @@
+meta {
+  name: Empleado consulta inventarios permitido
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8000/api/inventarios
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{empleadoToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Listar proveedores
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8000/api/proveedores
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

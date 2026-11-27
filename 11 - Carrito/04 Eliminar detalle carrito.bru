@@ -1,0 +1,22 @@
+meta {
+  name: Eliminar detalle carrito
+  type: http
+  seq: 4
+}
+
+delete {
+  url: http://localhost:8000/api/detalle-carrito/1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Asignar rol
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8000/api/usuarios/2/asignar-rol
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "rol": "empleado"
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

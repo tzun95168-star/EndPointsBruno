@@ -1,0 +1,22 @@
+meta {
+  name: Cliente no administra usuarios
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8000/api/usuarios
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+tests {
+  test("Debe responder 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

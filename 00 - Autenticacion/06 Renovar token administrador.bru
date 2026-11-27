@@ -1,0 +1,28 @@
+meta {
+  name: Renovar token administrador
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8000/api/refresh
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.access_token) {
+    bru.setEnvVar("adminToken", res.body.access_token);
+  }
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

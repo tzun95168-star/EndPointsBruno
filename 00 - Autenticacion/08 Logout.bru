@@ -1,0 +1,22 @@
+meta {
+  name: Logout
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://localhost:8000/api/logout
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

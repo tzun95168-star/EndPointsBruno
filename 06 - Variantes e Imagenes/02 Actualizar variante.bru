@@ -1,0 +1,30 @@
+meta {
+  name: Actualizar variante
+  type: http
+  seq: 2
+}
+
+put {
+  url: http://localhost:8000/api/productos/variantes/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "color": "Rojo",
+  "stock": 10
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

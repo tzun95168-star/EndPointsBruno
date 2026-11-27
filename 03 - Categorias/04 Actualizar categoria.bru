@@ -1,0 +1,35 @@
+meta {
+  name: Actualizar categoría
+  type: http
+  seq: 1
+}
+
+put {
+  url: http://localhost:8000/api/categorias/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+    
+  "nombre": "Categoría actualizada Bruno"
+    
+  }
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Actualice el ID en el entorno antes de ejecutar.
+}

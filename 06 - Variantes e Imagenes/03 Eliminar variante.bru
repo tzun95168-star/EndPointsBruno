@@ -1,0 +1,22 @@
+meta {
+  name: Eliminar variante
+  type: http
+  seq: 3
+}
+
+delete {
+  url: http://localhost:8000/api/productos/variantes/1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

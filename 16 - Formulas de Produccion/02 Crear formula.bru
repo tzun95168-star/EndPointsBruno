@@ -1,0 +1,38 @@
+meta {
+  name: Crear fórmula
+  type: http
+  seq: 18
+}
+
+post {
+  url: http://localhost:8000/api/formulas-produccion
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "producto_id": 1,
+  "materia_prima_id": 1,
+  "cantidad": 1,
+  "desperdicio_porcentaje": 0,
+  "costo_unitario_estimado": 1000
+    
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Actualizar venta
+  type: http
+  seq: 5
+}
+
+put {
+  url: http://localhost:8000/api/ventas/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{empleadoToken}}
+}
+
+body:json {
+  {
+  "notas": "Nota actualizada desde Bruno."
+    
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

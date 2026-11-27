@@ -1,0 +1,27 @@
+meta {
+  name: Filtrar auditorias
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8000/api/auditorias?modelo=Producto&usuario_id=1
+  body: none
+  auth: none
+}
+
+params:query {
+  modelo: Producto
+  usuario_id: 1
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

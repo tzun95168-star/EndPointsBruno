@@ -1,0 +1,22 @@
+meta {
+  name: Cliente no consulta inventario
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8000/api/inventarios
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+tests {
+  test("Debe responder 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

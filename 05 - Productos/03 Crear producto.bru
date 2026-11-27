@@ -1,0 +1,48 @@
+meta {
+  name: Crear producto
+  type: http
+  seq: 16
+}
+
+post {
+  url: http://localhost:8000/api/productos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Producto Bruno ",
+  "descripcion": "Producto creado para pruebas",
+  "precio_venta": 25000,
+  "categoria_id": 1,
+  "catalogo_id": 1,
+  "activo": true,
+  "publicado": false,
+  "variantes": [
+    {
+      "talla": "M",
+      "color": "Negro",
+      "stock": 5,
+      "sku": "SKU"
+    }
+  ]
+    
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Actualizar detalle carrito
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:8000/api/detalle-carrito/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+body:json {
+  {
+  "cantidad": 2
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

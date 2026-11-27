@@ -1,0 +1,22 @@
+meta {
+  name: Cancelar venta y reponer stock
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/ventas/{{ventaId}}/cancelar
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{empleadoToken}}
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

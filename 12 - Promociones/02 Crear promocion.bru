@@ -1,0 +1,41 @@
+meta {
+  name: Crear promoción
+  type: http
+  seq: 15
+}
+
+post {
+  url: http://localhost:8000/api/promociones
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Promoción Bruno ",
+  "descripcion": "Promoción de prueba",
+  "tipo": "porcentaje",
+  "valor": 10,
+  "fecha_inicio": "2026-01-01",
+  "fecha_fin": "2026-12-31",
+  "activa": true,
+  "producto_id": 1,
+  "usuario_id": 1
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

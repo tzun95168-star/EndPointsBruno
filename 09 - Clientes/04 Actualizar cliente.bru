@@ -1,0 +1,33 @@
+meta {
+  name: Actualizar cliente
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/clientes/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+body:json {
+  {
+  "nombre_completo": "Laura Gomez Actualizada",
+  "telefono": "3000000003",
+  "direccion": "Calle 127 # 19-35",
+  "ciudad": "Bogota"
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Crear categoría
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://localhost:8000/api/categorias
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Categoría Bruno ",
+  "descripcion": "Creada para pruebas Bruno",
+  "activa": true
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

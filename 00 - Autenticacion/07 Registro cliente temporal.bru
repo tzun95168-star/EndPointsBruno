@@ -1,0 +1,35 @@
+meta {
+  name: Registrar cliente temporal
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:8000/api/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  "nombre": "Cliente Bruno {{$uuid}}",
+  "correo": "bruno-{{$uuid}}@fashionstyle.test",
+  "password": "PruebaSegura123",
+  "telefono": "3000000000",
+  "direccion": "Calle de prueba 1",
+  "ciudad": "Bogotá"
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Puede crear datos de prueba en la base local. No ejecute contra producción.
+}

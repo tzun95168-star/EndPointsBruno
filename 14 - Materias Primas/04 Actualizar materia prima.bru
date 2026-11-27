@@ -1,0 +1,28 @@
+meta {
+  name: Actualizar materia prima
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/materias-primas/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  "stock_min": 25,
+  "activo": true
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

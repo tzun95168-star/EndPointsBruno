@@ -1,0 +1,22 @@
+meta {
+  name: Cliente A consulta solo sus pedidos
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8000/api/pedidos
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{clienteAToken}}
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

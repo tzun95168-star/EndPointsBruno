@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "FashionStyle API Modular",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

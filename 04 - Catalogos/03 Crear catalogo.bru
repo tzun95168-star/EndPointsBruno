@@ -1,0 +1,36 @@
+meta {
+  name: Crear catálogo
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:8000/api/catalogos
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Catálogo Bruna ",
+  "descripcion": "Creado para pruebas Bruno",
+  "activo": true
+    
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

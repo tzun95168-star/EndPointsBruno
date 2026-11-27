@@ -1,0 +1,46 @@
+meta {
+  name: Crear venta
+  type: http
+  seq: 19
+}
+
+post {
+  url: http://localhost:8000/api/ventas
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "usuario_id": 1,
+  "descripcion": "Venta de prueba Bruno",
+  "categoria": "Prueba",
+  "medio_pago": "efectivo",
+  "detalles": [
+    {
+      "producto_id": 1,
+      "variante_id": 1,
+      "cantidad": 1,
+      "precio_unitario": 25000
+    }
+  ]
+    
+    
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Listar ventas
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8000/api/ventas
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

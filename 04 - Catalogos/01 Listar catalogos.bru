@@ -1,0 +1,25 @@
+meta {
+  name: Listar catálogos públicos
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:8000/api/catalogos
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("Debe responder 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Ruta pública del catálogo. Debe responder sin token.
+}

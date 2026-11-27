@@ -1,0 +1,38 @@
+meta {
+  name: Crear cliente
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8000/api/clientes
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "usuario_id": 3,
+  "nombre_completo": "Laura Gomez",
+  "correo": "laura.gomez@fashionstyle.test",
+  "telefono": "3000000003",
+  "tipo_documento": "CC",
+  "numero_documento": "1001001001",
+  "direccion": "Calle 127 # 19-35",
+  "ciudad": "Bogota"
+    
+    
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

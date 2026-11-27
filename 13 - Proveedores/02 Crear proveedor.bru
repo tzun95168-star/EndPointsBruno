@@ -1,0 +1,39 @@
+meta {
+  name: Crear proveedor
+  type: http
+  seq: 14
+}
+
+post {
+  url: http://localhost:8000/api/proveedores
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "nombre": "Proveedor Bruno ",
+  "contacto": "Contacto Bruno",
+  "telefono": "3000000000",
+  "email": "proveedor-fashion@fashionstyle.test",
+  "direccion": "Dirección de prueba",
+  "activo": true
+  
+  }
+}
+
+tests {
+  test("Debe responder 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Plantilla de creación. Ajuste las variables e IDs del entorno antes de ejecutar.
+}

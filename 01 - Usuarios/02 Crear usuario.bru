@@ -1,0 +1,42 @@
+meta {
+  name: Crear usuario
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8000/api/usuarios
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+auth:bearer {
+  token: 1|gi4lujtv4833AlTkabaDV3Sf6vNNq8Bf4AGHhSsa08e52785
+}
+
+body:json {
+  {
+    "nombre": "Usuario Bruno",
+  "correo": "usuario.bruno@fashionstyle.test",
+  "password": "UsuarioBruno123*",
+  "password_confirmation": "UsuarioBruno123*",
+  "telefono": "3005550102",
+  "direccion": "Carrera 10 # 20-30",
+  "ciudad": "Bogota",
+  "activo": true,
+  "rol": "empleado"
+  }
+  
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

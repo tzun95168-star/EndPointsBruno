@@ -1,0 +1,29 @@
+meta {
+  name: Actualizar promocion
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/api/promociones/1
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+  "activa": false
+  }
+}
+
+tests {
+  test("Respuesta esperada", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
